@@ -51,4 +51,4 @@ homepage: false      # true = also show on the home page
 3. **Domain + Cloudflare** (globalresearchcenters@gmail.com account): add the domain in Cloudflare,
    change the nameservers at the registrar to the two Cloudflare gives you, then add DNS
    `A @ → Hostinger IP` and `CNAME www → your-domain` (copy the IP from hPanel). Turn on SSL "Full".
-4. Set `site:` in `astro.config.mjs` to the live domain and rebuild.
+4. Domain is set to **pixfilmsbd.com** in `astro.config.mjs` (canonical URLs, sitemap.xml, robots.txt).

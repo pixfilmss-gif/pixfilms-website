@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
 const team = [
-  ['team-1', 'Director', 'Story & Vision'],
+  ['team-1', 'Director', SITE.director.name],
   ['team-2', 'Producer', 'Making It Happen'],
   ['team-3', 'Executive Producer', 'Clients & Strategy'],
   ['team-4', 'Line Producer', 'Crew, Kit & Schedule'],
@@ -61,7 +62,7 @@ const values = [
         {team.map(([img, role, focus]) => (
           <article class="team-card reveal">
             <img src={`/assets/img/placeholder/${img}.webp`} alt={role} loading="lazy" width="400" height="533">
-            <div class="info"><p class="role-name">{role}</p><h4>{focus}</h4></div>
+            <div class="info"><p class="role-name">{role}</p><h4>{role === 'Director' ? <a href={SITE.director.facebook} target="_blank" rel="noopener">{focus} &rarr;</a> : focus}</h4></div>
           </article>
         ))}
       </div>

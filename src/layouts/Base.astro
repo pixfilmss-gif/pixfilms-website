@@ -16,7 +16,9 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
-<meta property="og:image" content="/assets/hero/hero-bg@2x.jpg">
+<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<meta property="og:image" content={new URL('/assets/hero/hero-bg@2x.jpg', Astro.site)}>
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="/favicon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +64,13 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br>
         <a href={SITE.phoneHref}>{SITE.phone}</a>
         <p>Gulshan-1, Dhaka, Bangladesh</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="PIX FILMS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+        </div>
+        <a class="foot-director" href={SITE.director.facebook} target="_blank" rel="noopener">Director: {SITE.director.name}</a>
       </div>
     </div>
     <div class="foot-bottom">

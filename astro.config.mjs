@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 // Set `site` to the live domain once it is connected (used for canonical URLs).
 export default defineConfig({
   output: 'static',
-  // site: 'https://your-domain.com',  // set when the domain is connected
+  site: 'https://pixfilmsbd.com',
   build: { format: 'directory' },
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },

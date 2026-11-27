@@ -7,7 +7,10 @@ export const SITE = {
   phoneHref: 'tel:+8801308400444',
   address: ['House 82/1, Road 2, Block A,', 'Niketon, Gulshan-1, Dhaka,', 'Bangladesh.'],
   // Bump when CSS/JS change so browsers fetch the new files.
-  assetVersion: '20261127',
+  assetVersion: '20261127b',
+  domain: 'pixfilmsbd.com',
+  facebook: 'https://www.facebook.com/pixfilmss',
+  director: { name: 'Toritapro', role: 'Director of Motion Picture', facebook: 'https://www.facebook.com/cutcopypostblank' },
   credit: { name: 'Alorjatra', url: 'https://alorjatra.com', email: 'hello.alorjatra@gmail.com' },
 };
 
