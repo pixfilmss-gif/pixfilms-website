@@ -40,15 +40,44 @@ homepage: false      # true = also show on the home page
 ---
 ```
 
-## Deploy (Hostinger + Cloudflare + GitHub)
-1. **GitHub** (pixfilmss@gmail.com): create an empty private repo `pix-films-website`, then in this folder:
+## Deploy (GitHub → Hostinger → Cloudflare)
+
+> **Who can update the site:** only the **pixfilmss@gmail.com** GitHub account. The repo is private and that account owns it. Hosting, domain and Cloudflare stay on **globalresearchcenters@gmail.com**.
+
+### A) Private GitHub repo (pixfilmss@gmail.com)
+1. Sign in to github.com as **pixfilmss@gmail.com** → **New repository**.
+2. Name `pixfilms-website`, set it to **Private**, and leave README, .gitignore and licence unticked → **Create**.
+3. In this folder (`pix-films-astro`):
    ```
-   git remote add origin https://github.com/<pixfilms-username>/pix-films-website.git
+   git config user.name "PIX FILMS"
+   git config user.email "pixfilmss@gmail.com"
+   git remote add origin https://github.com/<pixfilms-username>/pixfilms-website.git
+   git branch -M main
    git push -u origin main
    ```
-2. **Build**: `npm run build` → upload everything inside `dist/` to Hostinger `public_html/`
-   (hPanel → File Manager), or use hPanel → Advanced → GIT to pull from the repo.
-3. **Domain + Cloudflare** (globalresearchcenters@gmail.com account): add the domain in Cloudflare,
-   change the nameservers at the registrar to the two Cloudflare gives you, then add DNS
-   `A @ → Hostinger IP` and `CNAME www → your-domain` (copy the IP from hPanel). Turn on SSL "Full".
-4. Domain is set to **pixfilmsbd.com** in `astro.config.mjs` (canonical URLs, sitemap.xml, robots.txt).
+   When asked, sign in to GitHub in the browser. `.gitignore` keeps `node_modules/`, `dist/`, `.astro/` and `.env` out of the repo.
+4. Repo → **Settings → Collaborators**: add no one else. Only this account can change the site.
+
+### B) Build and upload to Hostinger (globalresearchcenters@gmail.com)
+1. `npm install` (first time only), then `npm run build`.
+2. `dist/` is now the whole website: HTML, `assets/`, `.htaccess`, `404.html`, `robots.txt`, `sitemap.xml`. It contains no source maps, `.env` or `node_modules`.
+3. hPanel → **Websites → pixfilmsbd.com → File Manager → public_html**.
+4. Delete the old files in `public_html` (keep `.well-known` if it is there).
+5. Upload **everything inside `dist/`**, not the `dist` folder itself. Tip: zip the contents of dist, upload the zip, then right-click → Extract.
+6. Turn on **Show hidden files** and check that `.htaccess` is in `public_html`.
+7. Open https://pixfilmsbd.com/works and the contact page to confirm.
+
+### C) Cloudflare (globalresearchcenters@gmail.com)
+1. dash.cloudflare.com → **Add a domain** → `pixfilmsbd.com` → **Free** plan.
+2. Cloudflare shows two nameservers. At the domain registrar (hPanel → **Domains → pixfilmsbd.com → DNS / Nameservers → Change nameservers**), replace the current ones with those two. It can take a few hours to switch.
+3. Cloudflare → **DNS → Records**:
+   - `A` · `@` · *Hostinger server IP* (hPanel → Hosting → **Plan details / Website details**) · Proxied (orange cloud)
+   - `CNAME` · `www` · `pixfilmsbd.com` · Proxied
+   - Delete any old A/AAAA records that point somewhere else. Keep MX/TXT records if email uses this domain.
+4. Hostinger: hPanel → **Security → SSL** → install the free SSL for pixfilmsbd.com (Full (Strict) needs a valid certificate on the server).
+5. Cloudflare → **SSL/TLS → Overview** → **Full (strict)**.
+6. **SSL/TLS → Edge Certificates**: turn on **Always Use HTTPS** and **Automatic HTTPS Rewrites**. Once the site loads over https with no errors, turn on **HSTS** (max-age 12 months, include subdomains, no preload at first).
+7. After every new upload: Cloudflare → **Caching → Configuration → Purge Everything**. HTML already revalidates, so this is only needed for images or video that kept the same filename.
+
+### Updating the site later
+Edit the files in `src/content/` → `npm run build` → commit and push to GitHub (pixfilmss@gmail.com) → upload the new `dist/` contents to `public_html` → purge the Cloudflare cache.

@@ -5,6 +5,7 @@ const { title, description, page } = Astro.props;
 const home = page === 'home';
 const v = SITE.assetVersion;
 const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience` : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,10 +17,11 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content="website">
-<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
-<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<meta property="og:url" content={canonical}>
+<link rel="canonical" href={canonical}>
 <meta property="og:image" content={new URL('/assets/hero/hero-bg@2x.jpg', Astro.site)}>
 <meta name="theme-color" content="#0A0A0A">
+{page === '404' && <meta name="robots" content="noindex">}
 <link rel="icon" href="/favicon.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +44,7 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
         {NAV.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
     </nav>
-    <a class="btn-cta" href="/contact/#inquiry">Let's Create</a>
+    <a class="btn-cta" href="/contact#inquiry">Let's Create</a>
   </div>
 </header>
 
@@ -57,8 +59,8 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
         <img src="/assets/img/brand/pix-films-logo.webp" alt="PIX FILMS" width="150" height="77" class="foot-logo" loading="lazy">
         <p class="foot-tag">{SITE.tagline}</p>
       </div>
-      <div><h4>Explore</h4><a href="/">Home</a><br><a href="/works/">Works</a><br><a href="/services/">Services</a></div>
-      <div><h4>Studio</h4><a href="/about/">About</a><br><a href="/contact/">Contact</a></div>
+      <div><h4>Explore</h4><a href="/">Home</a><br><a href="/works">Works</a><br><a href="/services">Services</a></div>
+      <div><h4>Studio</h4><a href="/about">About</a><br><a href="/contact">Contact</a></div>
       <div>
         <h4>Get in Touch</h4>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br>
@@ -68,14 +70,14 @@ const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience
       <div>
         <h4>Follow</h4>
         <div class="socials">
-          <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="PIX FILMS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="PIX FILMS on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
         </div>
-        <a class="foot-director" href={SITE.director.facebook} target="_blank" rel="noopener">Director: {SITE.director.name}</a>
+        <a class="foot-director" href={SITE.director.facebook} target="_blank" rel="noopener noreferrer">Director: {SITE.director.name}</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>&copy; {new Date().getFullYear()} PIX FILMS. All rights reserved.</span>
-      <span class="credit">Website &amp; UI/UX by <a href={SITE.credit.url} target="_blank" rel="noopener">{SITE.credit.name}</a> &middot; <a href={`mailto:${SITE.credit.email}`}>{SITE.credit.email}</a></span>
+      <span class="credit">Website &amp; UI/UX by <a href={SITE.credit.url} target="_blank" rel="noopener noreferrer">{SITE.credit.name}</a> &middot; <a href={`mailto:${SITE.credit.email}`}>{SITE.credit.email}</a></span>
     </div>
   </div>
 </footer>

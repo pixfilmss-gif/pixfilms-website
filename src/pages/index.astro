@@ -84,14 +84,14 @@ const featured = (await getCollection('works', (w) => w.data.homepage)).sort((a,
           <p class="eyebrow">Showreel</p>
           <h2 id="reel-title">Two minutes of what we do.</h2>
         </div>
-        <a class="link-arrow" href="/works/">View All Works &rarr;</a>
+        <a class="link-arrow" href="/works">View All Works &rarr;</a>
       </div>
       <div class="reel-frame reveal">
         <video controls preload="none" playsinline poster="/assets/hero/hero-bg@2x.jpg">
           <source src={`/assets/video/pix-showreel.mp4?v=${v}`} type="video/mp4">
         </video>
       </div>
-      <p class="reel-more"><a class="link-arrow" href="https://www.facebook.com/pixfilmss/videos/787558666549556/" target="_blank" rel="noopener">Watch Showreel 2024 on Facebook &rarr;</a></p>
+      <p class="reel-more"><a class="link-arrow" href="https://www.facebook.com/pixfilmss/videos/787558666549556/" target="_blank" rel="noopener noreferrer">Watch Showreel 2024 on Facebook &rarr;</a></p>
     </div>
   </section>
 
@@ -99,7 +99,7 @@ const featured = (await getCollection('works', (w) => w.data.homepage)).sort((a,
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Selected Projects</p>
-        <a class="link-arrow" href="/works/">View All Works &rarr;</a>
+        <a class="link-arrow" href="/works">View All Works &rarr;</a>
       </div>
       <div class="projects-row">
         {featured.map((w) => <WorkCard work={w} />)}

@@ -32,7 +32,7 @@ const clientFilms = [
       </div>
 
       <div class="filter-tabs" role="group" aria-label="Filter works by category">
-        {filters.map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+        {filters.filter((f) => f.key === 'all' || f.key.split(' ').some((k) => works.some((w) => w.data.category === k))).map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
       </div>
 
       <div class="works-grid">
@@ -57,7 +57,7 @@ const clientFilms = [
         <ul class="film-list">
           {clientFilms.map((f) => (
             <li class="reveal">
-              <a href={fb + f.id + '/'} target="_blank" rel="noopener">
+              <a href={fb + f.id + '/'} target="_blank" rel="noopener noreferrer">
                 <span class="fl-brand">{f.brand}</span>
                 <span class="fl-title">{f.title}<small>{f.credit}</small></span>
                 <span class="fl-len">&#9654; {f.len}</span>
