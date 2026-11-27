@@ -81,3 +81,9 @@ homepage: false      # true = also show on the home page
 
 ### Updating the site later
 Edit the files in `src/content/` → `npm run build` → commit and push to GitHub (pixfilmss@gmail.com) → upload the new `dist/` contents to `public_html` → purge the Cloudflare cache.
+
+## Still missing (the site works without these)
+- `showreel-2024.mp4` and its poster still: the homepage showreel still plays the older `pix-showreel.mp4`.
+- BTS photos: there is no BTS section until they arrive.
+- Brand stills for Energypac, Rupchanda, Link3 × Pathao and Link3 × Pretty Group: these appear only in the Client Films list on Works, linked to Facebook.
+- The brand name for the jewellery storyboard ("Royal Gene" or "Royal Orné"?), so it is shown without one.
