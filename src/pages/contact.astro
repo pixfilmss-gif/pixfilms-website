@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+const types = [
+  ['tv_commercial', 'TV Commercial'],
+  ['ovc_branded', 'OVC & Branded Content'],
+  ['ai_production', 'AI Production'],
+  ['hybrid', 'Hybrid Production'],
+  ['films_docs', 'Films & Docs'],
+  ['other', 'Other'],
+];
+---
+<Base title="Contact" page="contact" description="Tell PIX FILMS about your commercial, brand film or feature. Studio in Gulshan-1, Dhaka.">
+  <section class="band page-top" id="inquiry">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div class="contact-left">
+          <p class="eyebrow">Work With Us</p>
+          <h1>Bring Us the Idea.<br>We'll Bring the Frame.</h1>
+          <p class="intro">Share the brief, the deadline and the feeling you want people to leave with. A producer will reply within two working days.</p>
+
+          <ul class="feature-pillars">
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="14" height="11" rx="1"/><path d="M16 12l6-3v9l-6-3"/></svg>
+              <div><h4>Director-Led</h4><p>A director shapes your film from the first treatment to the final grade.</p></div>
+            </li>
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+              <div><h4>One Team, End to End</h4><p>Script, shoot, VFX, AI, colour and sound under one roof.</p></div>
+            </li>
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <div><h4>Built to Travel</h4><p>Finished to broadcast and festival spec for audiences anywhere.</p></div>
+            </li>
+          </ul>
+
+          <div class="studio-contact-card">
+            <h4>
+              <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Studio
+            </h4>
+            <p>{SITE.address.map((l) => <>{l}<br></>)}</p>
+            <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
+            <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <h2>Tell Us About Your Project</h2>
+          <p class="form-sub">A few details are enough to start. We'll take it from there.</p>
+
+          <form id="contact-form" novalidate>
+            <p class="legend">Inquiry Type</p>
+            <div class="inquiry-types">
+              {types.map(([v, l]) => <label><input type="radio" name="inquiry_type" value={v}><span>{l}</span></label>)}
+            </div>
+
+            <div class="fields">
+              <div class="field">
+                <label for="f-name">Full Name *</label>
+                <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="f-company">Company / Organization</label>
+                <input id="f-company" name="company" type="text" placeholder="Your company (optional)" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input id="f-email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" name="phone" type="tel" placeholder="Your phone number (optional)" autocomplete="tel">
+              </div>
+              <div class="field full">
+                <label for="f-overview">Project Overview *</label>
+                <textarea id="f-overview" name="overview" rows="5" maxlength="1000" placeholder="The idea, the audience, the timeline, and anything we should know." required></textarea>
+                <span class="counter"><span id="char-count">0</span>/1000</span>
+              </div>
+              <div class="field">
+                <label for="f-timeline">Estimated Timeline</label>
+                <input id="f-timeline" name="timeline" type="text" placeholder="e.g., 3 months, immediate">
+              </div>
+              <div class="field">
+                <label for="f-budget">Estimated Budget (Optional)</label>
+                <input id="f-budget" name="budget" type="text" placeholder="e.g., BDT or USD range">
+              </div>
+            </div>
+
+            <label class="consent"><input type="checkbox" name="consent" required> I agree to be contacted by PIX FILMS about this inquiry. My details stay private and are used only for this project. *</label>
+
+            <button class="btn arrow" type="submit">Submit Inquiry</button>
+            <p class="form-status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+[
+  { "id": "aarong-dairy", "name": "Aarong Dairy", "logo": "assets/clients/aarong-dairy.png" },
+  { "id": "akij-essential", "name": "Akij Essential", "logo": "assets/clients/akij-essential.jpeg" },
+  { "id": "bat", "name": "BAT", "logo": "assets/clients/bat.png" },
+  { "id": "bd-police-bpwn", "name": "Bangladesh Police BPWN", "logo": "assets/clients/bd-police-bpwn.jpeg" },
+  { "id": "bengal-plastic", "name": "Bengal Plastic", "logo": "assets/clients/bengal-plastic.png" },
+  { "id": "beol", "name": "BEOL", "logo": "assets/clients/beol.jpeg" },
+  { "id": "energypac", "name": "Energypac", "logo": "assets/clients/energypac.jpeg" },
+  { "id": "hcc", "name": "HCC", "logo": "assets/clients/hcc.png" },
+  { "id": "idra", "name": "IDRA", "logo": "assets/clients/idra.jpeg" },
+  { "id": "link3", "name": "Link3", "logo": "assets/clients/link3.png" },
+  { "id": "moar", "name": "MOAR", "logo": "assets/clients/moar.jpeg" },
+  { "id": "pathao", "name": "Pathao", "logo": "assets/clients/pathao.png" },
+  { "id": "petromax-lpg", "name": "Petromax LPG", "logo": "assets/clients/petromax-lpg.png" },
+  { "id": "sc-johnson", "name": "SC Johnson", "logo": "assets/clients/sc-johnson.png" },
+  { "id": "shazadi-gold-mehedi", "name": "Shazadi Gold Mehedi", "logo": "assets/clients/shazadi-gold-mehedi.jpeg" },
+  { "id": "sun-pharmaceutical", "name": "Sun Pharmaceutical", "logo": "assets/clients/sun-pharmaceutical.png" }
+]

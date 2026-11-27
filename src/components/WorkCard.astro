@@ -1,0 +1,10 @@
+---
+interface Props { work: { data: { title: string; label: string; cover: string; video?: string; badge?: string; category: string } } }
+const { data } = Astro.props.work;
+const Tag = data.video ? 'a' : 'article';
+---
+<Tag class="card reveal" data-cat={data.category} {...(data.video ? { href: `/${data.video}`, target: '_blank', rel: 'noopener', 'aria-label': `Play ${data.title}` } : {})}>
+  {data.badge && <span class="badge">{data.badge}</span>}
+  <img src={`/${data.cover}`} alt={data.title} loading="lazy" width="960" height="540">
+  <div class="meta"><h3>{data.title}</h3><span class="cat">{data.label}</span>{data.video && <span class="play-tag">&#9654; Play</span>}</div>
+</Tag>

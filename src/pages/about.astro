@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+const team = [
+  ['team-1', 'Director', 'Story & Vision'],
+  ['team-2', 'Producer', 'Making It Happen'],
+  ['team-3', 'Executive Producer', 'Clients & Strategy'],
+  ['team-4', 'Line Producer', 'Crew, Kit & Schedule'],
+];
+const values = [
+  ['<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M10 8l5 2.5-5 2.5z"/><path d="M8 21h8"/>', 'Story First', 'If the idea is weak, no camera will save it.'],
+  ['<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 'Made in Dhaka, Seen Anywhere', 'Local stories, finished to a global standard.'],
+  ['<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>', 'Live Action × AI', 'New tools, used only when they serve the shot.'],
+  ['<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', 'Craft to the Last Frame', 'Grade, mix and delivery get the same care as the shoot.'],
+];
+---
+<Base title="About" page="about" description="PIX FILMS is a Dhaka-based production house. Meet the team and see how we work.">
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="bg" aria-hidden="true"><img src="/assets/img/placeholder/hero-operator.webp" alt="" width="1400" height="600" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow">About the Studio</p>
+      <h1 id="hero-title">We Think in Frames.</h1>
+      <p class="lead hero-lead">PIX FILMS is a production house in Gulshan, Dhaka. We direct commercials and films with a cinema mindset, and use live action, VFX and AI wherever the story needs them.</p>
+      <div class="hero-actions">
+        <a class="btn arrow" href="#team">Meet the Team</a>
+        <a class="btn-ghost arrow" href="/works/">See the Work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="vision-title">
+    <div class="wrap">
+      <div class="vision-block reveal">
+        <p class="eyebrow">Our Vision</p>
+        <h2 id="vision-title">Shape the Story. Move the Audience.</h2>
+        <p>A film should earn its runtime. We cut until every second carries the idea, and light until every frame feels inevitable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="approach-row reveal">
+        <div class="approach-text">
+          <p class="eyebrow">Our Approach</p>
+          <h2 id="approach-title">From Brief to Big Screen.</h2>
+          <p class="lead">We start with the audience: what they should feel, and what they should remember. Then we choose the lens, the light and the method, whether that is a set, a location or a generated world.</p>
+          <a class="btn arrow approach-cta" href="/contact/#inquiry">Start a Project</a>
+        </div>
+        <div class="approach-img">
+          <img src="/assets/img/placeholder/approach-desert.webp" alt="A PIX FILMS crew on location" loading="lazy" width="600" height="400">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="team-title" id="team">
+    <div class="wrap">
+      <p class="eyebrow">The Team</p>
+      <h2 id="team-title" class="team-title">The People Behind the Camera.</h2>
+      <div class="team-grid">
+        {team.map(([img, role, focus]) => (
+          <article class="team-card reveal">
+            <img src={`/assets/img/placeholder/${img}.webp`} alt={role} loading="lazy" width="400" height="533">
+            <div class="info"><p class="role-name">{role}</p><h4>{focus}</h4></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="values-title">
+    <div class="wrap">
+      <p class="eyebrow" id="values-title">What We Stand For</p>
+      <div class="values-row reveal">
+        {values.map(([icon, t, d]) => (
+          <div class="value-item">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" set:html={icon} />
+            <h4>{t}</h4>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

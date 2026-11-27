@@ -1,0 +1,74 @@
+---
+import { SITE, NAV } from '../site';
+interface Props { title: string; description: string; page: string; }
+const { title, description, page } = Astro.props;
+const home = page === 'home';
+const v = SITE.assetVersion;
+const fullTitle = home ? `${SITE.name} | Cinematic Stories For A Global Audience` : `${title} | ${SITE.name}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/hero/hero-bg@2x.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href={`/assets/css/pix.css?v=${v}`}>
+{home && <script is:inline>(function(){var W=1376,H=768,s=Math.min(document.documentElement.clientWidth/W,window.innerHeight/H);document.documentElement.style.setProperty('--s',s)})()</script>}
+{home && <script is:inline src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>}
+<script is:inline src={`/assets/js/pix.js?v=${v}`} defer></script>
+{home && <script is:inline src={`/assets/js/hero-stage.js?v=${v}`} defer></script>}
+</head>
+<body class={home ? 'page-home' : undefined}>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="PIX FILMS home"><span class="brand-text">PIX FILMS</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} aria-current={n.key === page ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn-cta" href="/contact/#inquiry">Let's Create</a>
+  </div>
+</header>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/img/brand/pix-films-logo.webp" alt="PIX FILMS" width="150" height="77" class="foot-logo" loading="lazy">
+        <p class="foot-tag">{SITE.tagline}</p>
+      </div>
+      <div><h4>Explore</h4><a href="/">Home</a><br><a href="/works/">Works</a><br><a href="/services/">Services</a></div>
+      <div><h4>Studio</h4><a href="/about/">About</a><br><a href="/contact/">Contact</a></div>
+      <div>
+        <h4>Get in Touch</h4>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br>
+        <a href={SITE.phoneHref}>{SITE.phone}</a>
+        <p>Gulshan-1, Dhaka, Bangladesh</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; {new Date().getFullYear()} PIX FILMS. All rights reserved.</span>
+      <span class="credit">Website &amp; UI/UX by <a href={SITE.credit.url} target="_blank" rel="noopener">{SITE.credit.name}</a> &middot; <a href={`mailto:${SITE.credit.email}`}>{SITE.credit.email}</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

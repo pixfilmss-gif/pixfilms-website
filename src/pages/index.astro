@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+const v = SITE.assetVersion;
+const clients = await getCollection('clients');
+const featured = (await getCollection('works', (w) => w.data.homepage)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Home" page="home" description="PIX FILMS is a Dhaka production house making TV commercials, brand films and AI-hybrid productions for audiences at home and abroad.">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-stage" id="pix-stage">
+      <nav class="stage-nav" aria-label="Main">
+        <a class="brand" href="/" aria-label="PIX FILMS home"><span class="brand-text">PIX FILMS</span></a>
+        <ul class="stage-nav-links">
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/works/">Works</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <a class="btn-cta" href="/contact/#inquiry">Let's Create</a>
+      </nav>
+
+      <img class="hc-bg" src={`/assets/hero/hero-bg.jpg?v=${v}`}
+           srcset={`/assets/hero/hero-bg.jpg?v=${v} 1x, /assets/hero/hero-bg@2x.jpg?v=${v} 2x`}
+           alt="" width="1376" height="648" fetchpriority="high">
+      <div class="hc-overlay" aria-hidden="true"></div>
+
+      <div class="hc-beam-wrap" aria-hidden="true">
+        <img class="hc-beam" src={`/assets/hero/beam.png?v=${v}`}
+             srcset={`/assets/hero/beam.png?v=${v} 1x, /assets/hero/beam@2x.png?v=${v} 2x`}
+             alt="" width="147" height="323">
+        <canvas id="beam-particles" class="hc-beam-fx" width="1376" height="768"></canvas>
+      </div>
+
+      <canvas id="hero-webgl" class="hc-video-canvas" width="442" height="319" aria-hidden="true"></canvas>
+      <video id="hero-video" class="sr-only-video" autoplay loop muted playsinline webkit-playsinline>
+        <source src={`/assets/video/pix-showreel.mp4?v=${v}`} type="video/mp4">
+      </video>
+
+      <div class="hc-gold-wash" aria-hidden="true"></div>
+
+      <img class="hc-screen-frame" src={`/assets/hero/screen-frame.png?v=${v}`}
+           srcset={`/assets/hero/screen-frame.png?v=${v} 1x, /assets/hero/screen-frame@2x.png?v=${v} 2x`}
+           alt="" width="442" height="319" aria-hidden="true">
+
+      <div class="hc-bezel-line" aria-hidden="true"></div>
+
+      <img class="hc-projector" src={`/assets/hero/projector.png?v=${v}`}
+           srcset={`/assets/hero/projector.png?v=${v} 1x, /assets/hero/projector@2x.png?v=${v} 2x`}
+           alt="Vintage film projector" width="169" height="446" aria-hidden="true">
+
+      <div class="hc-reel-wrap hc-reel-left" aria-hidden="true"><div class="hc-reel-inner"></div></div>
+      <div class="hc-reel-wrap hc-reel-right" aria-hidden="true"><div class="hc-reel-inner"></div></div>
+
+      <img class="hc-projector-front" src={`/assets/hero/projector.png?v=${v}`}
+           srcset={`/assets/hero/projector.png?v=${v} 1x, /assets/hero/projector@2x.png?v=${v} 2x`}
+           alt="" width="169" height="446" aria-hidden="true">
+
+      <div class="hc-text">
+        <h1 id="hero-title">Cinematic Stories For<br>A Global Audience</h1>
+        <p class="hero-subtitle">Live Action Production &bull; AI Filmmaking</p>
+        <p class="hero-body">From live-action to AI, PIX FILMS crafts powerful stories that inspire, entertain, and connect across borders. Our hybrid approach redefines cinematic possibilities, blending technical expertise with boundless creativity.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/works/">Explore Our Works</a>
+          <a class="btn-ghost" href="#showreel">Watch Showreel <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="margin-left:8px;vertical-align:-4px;"><circle cx="11" cy="11" r="10" fill="none" stroke="#C09864" stroke-width="1.5"/><polygon points="9,6 9,16 17,11" fill="#C09864"/></svg></a>
+        </div>
+      </div>
+
+      <div class="pix-cm" aria-label="Our clients">
+        <div class="pix-cm__track">
+          {clients.map((c) => <div class="pix-cm__card"><img src={`/${c.data.logo}?v=${v}`} alt={c.data.name} height="36"></div>)}
+          {clients.map((c) => <div class="pix-cm__card" aria-hidden="true"><img src={`/${c.data.logo}?v=${v}`} alt="" height="36"></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showreel band" id="showreel" aria-labelledby="reel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Showreel</p>
+          <h2 id="reel-title">Two minutes of what we do.</h2>
+        </div>
+        <a class="link-arrow" href="/works/">View All Works &rarr;</a>
+      </div>
+      <div class="reel-frame reveal">
+        <video controls preload="none" playsinline poster="/assets/hero/hero-bg@2x.jpg">
+          <source src={`/assets/video/pix-showreel.mp4?v=${v}`} type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="selected-projects" aria-label="Selected projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Selected Projects</p>
+        <a class="link-arrow" href="/works/">View All Works &rarr;</a>
+      </div>
+      <div class="projects-row">
+        {featured.map((w) => <WorkCard work={w} />)}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const icons: Record<string, string> = {
+  screen: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 22h8"/>',
+  web: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18"/><path d="M8 21h8"/><path d="M7 8h10M7 11h6"/>',
+  ai: '<circle cx="12" cy="10" r="4"/><path d="M6 18c0-3 2.5-5 6-5s6 2 6 5"/><path d="M16 4l2 2-2 2"/><path d="M8 4L6 6l2 2"/>',
+  hybrid: '<rect x="2" y="8" width="14" height="11" rx="1"/><path d="M16 12l6-3v9l-6-3"/><circle cx="18" cy="5" r="3"/>',
+  live: '<rect x="2" y="8" width="14" height="11" rx="1"/><path d="M16 12l6-3v9l-6-3"/><circle cx="6" cy="5" r="2"/><circle cx="12" cy="5" r="2"/>',
+  film: '<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M10 8l5 2.5-5 2.5z"/><path d="M8 21h8"/>',
+};
+const steps = [
+  ['Idea', 'One line that holds the whole film. Script, boards and a clear treatment.'],
+  ['Pre-production', 'Casting, locations, look-book, schedule. Every shot planned before we roll.'],
+  ['Production', 'Experienced crew, cinema cameras and a director on set who protects the idea.'],
+  ['Post', 'Edit, VFX, colour grade and sound mix, finished to broadcast spec.'],
+  ['Delivery', 'Masters and cut-downs for TV, cinema, digital and social.'],
+];
+---
+<Base title="Services" page="services" description="TV commercials, online video, AI and hybrid production, live shooting and films by PIX FILMS, Dhaka.">
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="bg" aria-hidden="true"><img src="/assets/img/placeholder/svc-production.webp" alt="" width="1400" height="600" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1 id="hero-title">What We Make</h1>
+      <p class="lead hero-lead">One studio from script to screen. We write, shoot, build and finish, so the idea you approve is the film you get.</p>
+      <div class="hero-actions">
+        <a class="btn arrow" href="/works/">See the Work</a>
+        <a class="btn-ghost arrow" href="/contact/#inquiry">Start a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Services">
+    <div class="wrap">
+      <div class="services-grid">
+        {services.map((s) => (
+          <article class="svc-card reveal">
+            <svg class="svc-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.data.icon]} />
+            <h3>{s.data.title}{s.data.upcoming && <span class="upcoming"> (In Development)</span>}</h3>
+            <p>{s.body?.trim()}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="proc-title">
+    <div class="wrap">
+      <p class="eyebrow" id="proc-title">How a Film Gets Made</p>
+      <div class="process-timeline reveal">
+        {steps.map(([t, d], i) => (
+          <div class="process-step">
+            <div class="step-num">{String(i + 1).padStart(2, '0')}</div>
+            <h4>{t}</h4>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

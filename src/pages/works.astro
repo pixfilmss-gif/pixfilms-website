@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'tvc', label: 'Commercials' },
+  { key: 'branded', label: 'Branded Content' },
+  { key: 'ai hybrid', label: 'AI & Hybrid' },
+  { key: 'film documentary', label: 'Films & Docs' },
+];
+---
+<Base title="Works" page="works" description="Commercials, branded films, documentaries and AI-hybrid productions by PIX FILMS.">
+  <section class="band page-top">
+    <div class="wrap">
+      <div class="works-header">
+        <div>
+          <p class="eyebrow">Selected Works</p>
+          <h1>The Work</h1>
+        </div>
+        <p class="subtitle">Commercials, brand films, documentaries and hybrid productions. Every frame lit, framed and graded with intent.</p>
+      </div>
+
+      <div class="filter-tabs" role="group" aria-label="Filter works by category">
+        {filters.map((f, i) => <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+      </div>
+
+      <div class="works-grid">
+        <div class="works-main">
+          {works.map((w) => <WorkCard work={w} />)}
+          <p class="works-empty" hidden>New work in this category is in post. Check back soon.</p>
+        </div>
+
+        <a class="works-spotlight reveal" href="/#showreel">
+          <div class="bg"><img src="/assets/img/placeholder/film-river.webp" alt="" loading="lazy" width="600" height="800"></div>
+          <div class="content">
+            <p class="eyebrow">Featured</p>
+            <h3>The Showreel</h3>
+            <p class="spot-sub">Our best frames, cut to one track.</p>
+            <span class="btn-ghost play-icon small">Watch Showreel</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
