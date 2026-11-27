@@ -614,3 +614,26 @@ section { position: relative; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .reel-frame { aspect-ratio: 16 / 9; }
 }
+
+/* ===== Real media: team + client films ===== */
+.team-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 16px; align-items: stretch; }
+.team-card.director img { aspect-ratio: 4/5; }
+.crew-photo { margin: 0; position: relative; border: 1px solid var(--line); overflow: hidden; }
+.crew-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.88) contrast(1.04); }
+.crew-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 20px 16px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: var(--cream); font-family: var(--serif); font-size: 20px; }
+.reel-more { margin-top: 18px; text-align: right; }
+.client-films { margin-top: 96px; }
+.film-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.film-list a { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 22px 4px; border-bottom: 1px solid var(--line); color: var(--cream); text-decoration: none; transition: background .25s, padding .25s; }
+.film-list a:hover { background: rgba(201,164,108,.06); padding-left: 14px; }
+.fl-brand { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.fl-title { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
+.fl-title small { display: block; font-family: inherit; font-size: 13px; opacity: .6; margin-top: 4px; font-family: system-ui, sans-serif; }
+.fl-len { font-size: 13px; color: var(--gold); white-space: nowrap; }
+.fl-note { font-size: 13px; opacity: .55; margin-top: 14px; }
+@media (max-width: 760px) {
+  .team-layout { grid-template-columns: 1fr; }
+  .film-list a { grid-template-columns: 1fr auto; gap: 6px 16px; }
+  .fl-brand { grid-column: 1 / -1; }
+  .fl-title { font-size: 18px; }
+}

@@ -10,6 +10,15 @@ const filters = [
   { key: 'ai hybrid', label: 'AI & Hybrid' },
   { key: 'film documentary', label: 'Films & Docs' },
 ];
+const fb = 'https://www.facebook.com/pixfilmss/videos/';
+const clientFilms = [
+  { brand: 'Energypac', title: "Women's Day Campaign", credit: 'Client: Energypac Power Generation Ltd.', id: '1195774107623643', len: '1:53' },
+  { brand: 'Rupchanda', title: 'রূপচাঁদা চাল · শীতের লড়াই সিজন-২', credit: 'Client: BEOL', id: '1134252880674647', len: '0:33' },
+  { brand: 'Link3 × Pathao', title: 'Pathao এর পথচলায় Link3', credit: 'Client: Link3 Technologies · Agency: BrainyZat · Dir. Toritapro', id: '573937003964905', len: '1:56' },
+  { brand: 'Link3 × Pretty Group', title: 'PRETTY GROUP এর পথচলায় Link3', credit: 'Client: Link3 · Agency: BrainyZat · Dir. Toritapro', id: '1304192293352670', len: '1:20' },
+  { brand: 'PIX FILMS', title: 'A Glimpse of Us · Showreel 2024', credit: 'Studio showreel', id: '787558666549556', len: '0:36' },
+  { brand: 'PIX FILMS', title: 'Showreel 2022', credit: 'Studio showreel', id: '480970153407359', len: '1:17' },
+];
 ---
 <Base title="Works" page="works" description="Commercials, branded films, documentaries and AI-hybrid productions by PIX FILMS.">
   <section class="band page-top">
@@ -33,7 +42,7 @@ const filters = [
         </div>
 
         <a class="works-spotlight reveal" href="/#showreel">
-          <div class="bg"><img src="/assets/img/placeholder/film-river.webp" alt="" loading="lazy" width="600" height="800"></div>
+          <div class="bg"><img src="/assets/img/work/dhaka-rickshaw.webp" alt="" loading="lazy" width="600" height="800"></div>
           <div class="content">
             <p class="eyebrow">Featured</p>
             <h3>The Showreel</h3>
@@ -41,6 +50,22 @@ const filters = [
             <span class="btn-ghost play-icon small">Watch Showreel</span>
           </div>
         </a>
+      </div>
+
+      <div class="client-films">
+        <div class="section-head"><div><p class="eyebrow">Client Films</p><h2>On Air for Brands</h2></div></div>
+        <ul class="film-list">
+          {clientFilms.map((f) => (
+            <li class="reveal">
+              <a href={fb + f.id + '/'} target="_blank" rel="noopener">
+                <span class="fl-brand">{f.brand}</span>
+                <span class="fl-title">{f.title}<small>{f.credit}</small></span>
+                <span class="fl-len">&#9654; {f.len}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="fl-note">Films play on our Facebook page.</p>
       </div>
     </div>
   </section>

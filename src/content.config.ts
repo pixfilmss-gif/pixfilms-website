@@ -11,6 +11,7 @@ const works = defineCollection({
     cover: z.string(),            // path inside public/
     video: z.string().optional(), // optional film file inside public/
     badge: z.string().optional(),
+    alt: z.string().optional(),
     order: z.number().default(99),
     homepage: z.boolean().default(false),
   }),

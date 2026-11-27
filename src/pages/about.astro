@@ -1,12 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
-const team = [
-  ['team-1', 'Director', SITE.director.name],
-  ['team-2', 'Producer', 'Making It Happen'],
-  ['team-3', 'Executive Producer', 'Clients & Strategy'],
-  ['team-4', 'Line Producer', 'Crew, Kit & Schedule'],
-];
 const values = [
   ['<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M10 8l5 2.5-5 2.5z"/><path d="M8 21h8"/>', 'Story First', 'If the idea is weak, no camera will save it.'],
   ['<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 'Made in Dhaka, Seen Anywhere', 'Local stories, finished to a global standard.'],
@@ -16,7 +10,7 @@ const values = [
 ---
 <Base title="About" page="about" description="PIX FILMS is a Dhaka-based production house. Meet the team and see how we work.">
   <section class="page-hero" aria-labelledby="hero-title">
-    <div class="bg" aria-hidden="true"><img src="/assets/img/placeholder/hero-operator.webp" alt="" width="1400" height="600" fetchpriority="high"></div>
+    <div class="bg" aria-hidden="true"><img src="/assets/img/work/dhaka-street-walk.webp" alt="" width="1334" height="750" fetchpriority="high"></div>
     <div class="wrap">
       <p class="eyebrow">About the Studio</p>
       <h1 id="hero-title">We Think in Frames.</h1>
@@ -48,7 +42,7 @@ const values = [
           <a class="btn arrow approach-cta" href="/contact/#inquiry">Start a Project</a>
         </div>
         <div class="approach-img">
-          <img src="/assets/img/placeholder/approach-desert.webp" alt="A PIX FILMS crew on location" loading="lazy" width="600" height="400">
+          <img src="/assets/img/work/dhaka-rickshaw.webp" alt="Film still by PIX FILMS: yellow rickshaws on a busy Dhaka street" loading="lazy" decoding="async" width="1334" height="750">
         </div>
       </div>
     </div>
@@ -58,13 +52,15 @@ const values = [
     <div class="wrap">
       <p class="eyebrow">The Team</p>
       <h2 id="team-title" class="team-title">The People Behind the Camera.</h2>
-      <div class="team-grid">
-        {team.map(([img, role, focus]) => (
-          <article class="team-card reveal">
-            <img src={`/assets/img/placeholder/${img}.webp`} alt={role} loading="lazy" width="400" height="533">
-            <div class="info"><p class="role-name">{role}</p><h4>{role === 'Director' ? <a href={SITE.director.facebook} target="_blank" rel="noopener">{focus} &rarr;</a> : focus}</h4></div>
-          </article>
-        ))}
+      <div class="team-layout">
+        <article class="team-card director reveal">
+          <img src="/assets/img/team/toritapro.webp" alt="Portrait of Toritapro, director at PIX FILMS" loading="lazy" decoding="async" width="800" height="1000">
+          <div class="info"><p class="role-name">{SITE.director.name}</p><h4><a href={SITE.director.facebook} target="_blank" rel="noopener">Director &rarr;</a></h4></div>
+        </article>
+        <figure class="crew-photo reveal">
+          <img src="/assets/img/team/crew-group.webp" alt="The PIX FILMS crew together in the studio" loading="lazy" decoding="async" width="1600" height="900">
+          <figcaption>The PIX FILMS crew</figcaption>
+        </figure>
       </div>
     </div>
   </section>
