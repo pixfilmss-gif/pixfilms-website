@@ -76,7 +76,7 @@ homepage: false      # true = also show on the home page
    - Delete any old A/AAAA records that point somewhere else. Keep MX/TXT records if email uses this domain.
 4. Hostinger: hPanel → **Security → SSL** → install the free SSL for pixfilmsbd.com (Full (Strict) needs a valid certificate on the server).
 5. Cloudflare → **SSL/TLS → Overview** → **Full (strict)**.
-6. **SSL/TLS → Edge Certificates**: turn on **Always Use HTTPS** and **Automatic HTTPS Rewrites**. Once the site loads over https with no errors, turn on **HSTS** (max-age 12 months, do NOT include subdomains, no preload).
+6. **SSL/TLS → Edge Certificates**: turn on **Always Use HTTPS** and **Automatic HTTPS Rewrites**. Once the site loads over https with no errors, turn on **HSTS** (max-age 12 months, include subdomains, no preload at first).
 7. After every new upload: Cloudflare → **Caching → Configuration → Purge Everything**. HTML already revalidates, so this is only needed for images or video that kept the same filename.
 
 ### Updating the site later
