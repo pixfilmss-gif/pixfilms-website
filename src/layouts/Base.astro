@@ -27,8 +27,8 @@ const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', Astro.s
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href={`/assets/css/pix.css?v=${v}`}>
-{home && <script is:inline>(function(){var W=1376,H=768,s=Math.min(document.documentElement.clientWidth/W,window.innerHeight/H);document.documentElement.style.setProperty('--s',s)})()</script>}
-{home && <script is:inline src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>}
+{home && <script is:inline src={`/assets/js/hero-scale.js?v=${v}`}></script>}
+{home && <script is:inline src="/assets/js/vendor/three-0.160.0.min.js" defer></script>}
 <script is:inline src={`/assets/js/pix.js?v=${v}`} defer></script>
 {home && <script is:inline src={`/assets/js/hero-stage.js?v=${v}`} defer></script>}
 </head>

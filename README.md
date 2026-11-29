@@ -82,6 +82,12 @@ homepage: false      # true = also show on the home page
 ### Updating the site later
 Edit the files in `src/content/` → `npm run build` → commit and push to GitHub (pixfilmss@gmail.com) → upload the new `dist/` contents to `public_html` → purge the Cloudflare cache.
 
+## Security (checked 2026-11-29)
+- Astro 7.4.13: `npm audit` reports 0 vulnerabilities. Astro 5.18.2 carried 1 critical and 3 high advisories.
+- three.js is self-hosted (`public/assets/js/vendor/`), so the site loads no third-party script.
+- A strict Content-Security-Policy and Cross-Origin-Opener-Policy are sent by both `.htaccess` (Hostinger) and `_headers` (Cloudflare Pages). Do not add inline `<script>` or `style="..."` to pages: the CSP blocks them. Use a file in `public/assets/js/` or a class in `pix.css`.
+- GitHub Actions (`.github/workflows/build.yml`) audits and builds every push. Download the ready `dist` as **site-dist** from the run's Artifacts.
+
 ## Still missing (the site works without these)
 - `showreel-2024.mp4` and its poster still: the homepage showreel still plays the older `pix-showreel.mp4`.
 - BTS photos: there is no BTS section until they arrive.
