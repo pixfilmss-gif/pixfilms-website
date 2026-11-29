@@ -637,3 +637,6 @@ section { position: relative; }
   .fl-brand { grid-column: 1 / -1; }
   .fl-title { font-size: 18px; }
 }
+
+/* Showreel button icon (was an inline style; moved here for the Content-Security-Policy) */
+.btn-ghost-icon { margin-left: 8px; vertical-align: -4px; }
